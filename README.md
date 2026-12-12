@@ -16,6 +16,8 @@ The scanner's native output is **2592x1678** RAW8 Bayer video (line stride
 2x host-side upscale of the same capture - native resolution is about
 1800 DPI across a 36 mm frame. This project keeps the sensor's 1:1 output.
 
+![filmscan35 application screenshot](docs/screenshot-filmscan35.png)
+
 ## quality
 Firstly, a note about quality. This is a budget, consumer film/slide scanner...
 from 20 years ago. It's not great by today's standards. It will scan slides, but you 
