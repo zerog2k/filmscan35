@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "filmscan"
+dynamic = ["version"]
+description = "Cross-platform driver and app for the OV550/OV5620 35mm film scanner"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "opencv-python>=4.7",
+    "Pillow>=10",
+    "pyusb>=1.2; sys_platform != 'win32'",
+    "comtypes>=1.2; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+usb = ["pyusb>=1.2"]
+win = ["comtypes>=1.2"]
+gui = ["PySide6-Essentials>=6.12.1,<6.13"]
+gui-dev = ["pytest-qt>=4.5"]
+build = ["pyinstaller>=6.22"]
+dev = ["pytest>=7", "pyusb>=1.2"]
+
+[project.scripts]
+filmscan = "filmscan.cli:main"
+
+[project.gui-scripts]
+filmscan-ui = "filmscan.ui.app:main"
+
+[tool.setuptools.packages.find]
+include = ["filmscan*"]
+
+[tool.setuptools.dynamic]
+version = {attr = "filmscan._version.__version__"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+qt_api = "pyside6"
